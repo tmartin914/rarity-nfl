@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { buildMatcher } from "@/lib/match";
 import type { Result } from "@/lib/results";
-import { buildSuggester, type Suggester } from "@/lib/suggest";
+import { buildSuggester, careerSpan, positionGroup, type Suggester } from "@/lib/suggest";
 import type { Question } from "@/lib/types";
 
 let suggester: Promise<Suggester> | null = null;
@@ -126,10 +126,12 @@ export function QuestionCard({
 
       {suggestions.length > 0 && (
         <ul className="suggestions" aria-label="Player suggestions">
-          {suggestions.map((name) => (
-            <li key={name}>
+          {suggestions.map(([name, position, first, last]) => (
+            <li key={`${name}|${position}|${first}`}>
               <button type="button" onPointerDown={(e) => e.preventDefault()} onClick={() => tryAnswer(name)}>
-                {name}
+                <span className="suggestion-name">{name}</span>
+                {position && <span className={`pos pos-${positionGroup(position)}`}>{position}</span>}
+                <span className="suggestion-years">{careerSpan(first, last)}</span>
               </button>
             </li>
           ))}

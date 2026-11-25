@@ -26,6 +26,9 @@ export type QuestionSummary = {
   answerCount: number;
 };
 
+/** Autocomplete row in players.json. Names known only from hand-written answers have no position or years. */
+export type PlayerEntry = [name: string, position?: string, firstSeason?: number, lastSeason?: number];
+
 export type QuestionIndex = {
   /** Local date (YYYY-MM-DD) of daily #1. */
   launch: string;

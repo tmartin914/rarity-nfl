@@ -12,7 +12,7 @@ import { canonicalTitles, pageviews, titleForName, titlesForPfrIds } from "./lib
 import type { Candidate, QuestionSpec } from "./lib/spec";
 import { NICKNAMES } from "./lib/nicknames";
 import { normalize } from "../lib/match";
-import type { Answer, Question, QuestionIndex, QuestionSummary } from "../lib/types";
+import type { Answer, PlayerEntry, Question, QuestionIndex, QuestionSummary } from "../lib/types";
 
 const SPECS = join(process.cwd(), "questions");
 const OUT = join(process.cwd(), "public", "data");
@@ -182,21 +182,36 @@ async function main() {
  * without revealing which names are valid. nflverse is thin before 1970, hence the answers.
  */
 async function writePlayerNames(index: QuestionIndex) {
-  const byKey = new Map<string, string>();
-  const add = (name: string) => {
+  const players: PlayerEntry[] = [];
+  const names = new Set<string>();
+  const seen = new Set<string>();
+  for (const p of await nflverse.players()) {
+    const entry: PlayerEntry = [p.display_name, POSITION[p.position] ?? p.position, Number(p.rookie_season), Number(p.last_season)];
+    const key = `${normalize(p.display_name)}|${entry.slice(1).join("|")}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    names.add(normalize(p.display_name));
+    players.push(entry);
+  }
+  const addBare = (name: string) => {
     const key = normalize(name);
-    if (key && !byKey.has(key)) byKey.set(key, name);
+    if (key && !names.has(key)) {
+      names.add(key);
+      players.push([name]);
+    }
   };
-  for (const p of await nflverse.players()) add(p.display_name);
-  for (const nicknames of Object.values(NICKNAMES)) nicknames.forEach(add);
+  for (const nicknames of Object.values(NICKNAMES)) nicknames.forEach(addBare);
   for (const q of index.questions) {
     const question: Question = JSON.parse(readFileSync(join(OUT, "questions", `${q.id}.json`), "utf8"));
-    for (const a of question.answers) add(a.name);
+    for (const a of question.answers) addBare(a.name);
   }
-  const names = [...byKey.values()].sort((a, b) => a.localeCompare(b));
-  writeFileSync(join(OUT, "players.json"), JSON.stringify(names));
-  console.log(`players: ${names.length} names for autocomplete`);
+  players.sort((a, b) => a[0].localeCompare(b[0]) || (a[2] ?? 0) - (b[2] ?? 0));
+  writeFileSync(join(OUT, "players.json"), JSON.stringify(players));
+  console.log(`players: ${players.length} entries for autocomplete`);
 }
+
+/** nflverse mixes old and new labels for the same spot. */
+const POSITION: Record<string, string> = { SAF: "S", FS: "S", MLB: "ILB", OL: "G", DL: "DE" };
 
 main().catch((e) => {
   console.error(e);
