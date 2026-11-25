@@ -473,6 +473,60 @@ a {
   font-size: 20px;
 }
 
+/* Admin */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-table th,
+.stats-table td {
+  text-align: left;
+  padding: 8px 6px;
+  border-top: 1px solid var(--line);
+}
+
+.stats-table th {
+  border-top: none;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.stats-table tbody tr {
+  cursor: pointer;
+}
+
+.stats-table tr.on td {
+  background: var(--accent-soft);
+}
+
+.stats-subhead {
+  margin-top: 14px;
+}
+
 /* Answer list */
 .list-head {
   display: flex;
