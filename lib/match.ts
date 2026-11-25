@@ -20,7 +20,7 @@ function lastName(normalized: string): string {
   return parts[parts.length - 1];
 }
 
-function distance(a: string, b: string): number {
+export function distance(a: string, b: string): number {
   if (Math.abs(a.length - b.length) > 2) return 3;
   const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {

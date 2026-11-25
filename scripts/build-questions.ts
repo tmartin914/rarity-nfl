@@ -174,6 +174,28 @@ async function main() {
   index.questions = index.questions.filter((q) => ids.has(q.id));
   writeFileSync(INDEX, JSON.stringify(index, null, 2) + "\n");
   console.log(`\nindex: ${index.questions.length} questions, daily #1 = ${index.launch}`);
+  await writePlayerNames(index);
+}
+
+/**
+ * Autocomplete list: every nflverse player plus every answer, so suggestions fix spelling
+ * without revealing which names are valid. nflverse is thin before 1970, hence the answers.
+ */
+async function writePlayerNames(index: QuestionIndex) {
+  const byKey = new Map<string, string>();
+  const add = (name: string) => {
+    const key = normalize(name);
+    if (key && !byKey.has(key)) byKey.set(key, name);
+  };
+  for (const p of await nflverse.players()) add(p.display_name);
+  for (const nicknames of Object.values(NICKNAMES)) nicknames.forEach(add);
+  for (const q of index.questions) {
+    const question: Question = JSON.parse(readFileSync(join(OUT, "questions", `${q.id}.json`), "utf8"));
+    for (const a of question.answers) add(a.name);
+  }
+  const names = [...byKey.values()].sort((a, b) => a.localeCompare(b));
+  writeFileSync(join(OUT, "players.json"), JSON.stringify(names));
+  console.log(`players: ${names.length} names for autocomplete`);
 }
 
 main().catch((e) => {

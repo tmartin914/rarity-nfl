@@ -3,7 +3,18 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { buildMatcher } from "@/lib/match";
 import type { Result } from "@/lib/results";
+import { buildSuggester, type Suggester } from "@/lib/suggest";
 import type { Question } from "@/lib/types";
+
+let suggester: Promise<Suggester> | null = null;
+
+function loadSuggester(): Promise<Suggester> {
+  suggester ??= fetch("/data/players.json")
+    .then((r) => (r.ok ? r.json() : []))
+    .then(buildSuggester)
+    .catch(() => buildSuggester([]));
+  return suggester;
+}
 
 /** Prompt plus answer box. Calls onDone once with a valid answer, a give-up, or a timeout. */
 export function QuestionCard({
@@ -56,14 +67,24 @@ export function QuestionCard({
     if (left === 0) finish({ answer: null, score: 0, pct: 0, tries: misses.length, gaveUp: true, timedOut: true });
   });
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const text = guess.trim();
+  const [suggest, setSuggest] = useState<Suggester | null>(null);
+  useEffect(() => {
+    loadSuggester().then((s) => setSuggest(() => s));
+  }, []);
+  const suggestions = useMemo(() => (suggest ? suggest(guess) : []), [suggest, guess]);
+
+  const tryAnswer = (raw: string) => {
+    const text = raw.trim();
     if (!text) return;
     const hit = match(text);
     setGuess("");
     if (!hit) return setMisses((m) => [text, ...m]);
     finish({ answer: hit.name, score: hit.score, pct: hit.pct, tries: misses.length + 1, gaveUp: false });
+  };
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    tryAnswer(guess);
   };
 
   const giveUp = () => {
@@ -102,6 +123,18 @@ export function QuestionCard({
           Submit
         </button>
       </form>
+
+      {suggestions.length > 0 && (
+        <ul className="suggestions" aria-label="Player suggestions">
+          {suggestions.map((name) => (
+            <li key={name}>
+              <button type="button" onPointerDown={(e) => e.preventDefault()} onClick={() => tryAnswer(name)}>
+                {name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {misses.length > 0 && (
         <div className="misses">
