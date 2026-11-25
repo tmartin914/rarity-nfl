@@ -3,9 +3,9 @@ import type { Candidate } from "./spec";
 
 export const commas = (n: number) => n.toLocaleString("en-US");
 
-export async function draftPicks(filter: (r: Row) => boolean): Promise<Candidate[]> {
+export async function draftPicks(filter: (r: Row, all: Row[]) => boolean): Promise<Candidate[]> {
   const rows = await nflverse.draftPicks();
-  return rows.filter(filter).map((r) => ({
+  return rows.filter((r) => filter(r, rows)).map((r) => ({
     name: r.pfr_player_name,
     pfrId: r.pfr_player_id || undefined,
     gsisId: r.gsis_id || undefined,

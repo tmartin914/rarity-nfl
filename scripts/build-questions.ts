@@ -105,7 +105,7 @@ function score(list: { m: Merged; views: number }[]): Answer[] {
       aliases: [...m.aliasSet].filter((a) => normalize(a) !== normalize(name)),
       views,
       pct: Math.round((views / total) * 1000) / 10,
-      score: n === 1 ? 1 : Math.max(1, Math.round((100 * morePopular) / (n - 1))),
+      score: 10 * (Math.floor((10 * morePopular) / n) + 1),
     };
   });
 }

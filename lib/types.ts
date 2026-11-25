@@ -7,7 +7,7 @@ export type Answer = {
   views: number;
   /** Estimated share of people who would give this answer, 0–100. */
   pct: number;
-  /** 1 (most obvious) to 100 (rarest). */
+  /** Popularity decile: 10 for the most obvious tenth of answers, up to 100 for the rarest tenth. */
   score: number;
 };
 
@@ -29,6 +29,6 @@ export type QuestionSummary = {
 export type QuestionIndex = {
   /** Local date (YYYY-MM-DD) of daily #1. */
   launch: string;
-  /** Daily order: daily #n is questions[(n - 1) % length]. */
+  /** Daily order: daily #n plays the next 7 questions, wrapping around. */
   questions: QuestionSummary[];
 };

@@ -1,6 +1,6 @@
 # Rarity NFL
 
-Mobile-first NFL trivia for a small friend group. Each question has many valid answers; you get one valid answer (unlimited retries on invalid ones) and score higher the rarer it is. Inspired by krillion.io.
+Mobile-first NFL trivia for a small friend group, inspired by krillion.io. Each day is a set of 7 questions. Each question has many valid answers; you give one (unlimited retries on invalid ones) and score 10–100 by how rare it is, or 0 if you give up. The day's total is out of 700 and shareable Wordle-style. "All Questions" is a practice mode that doesn't count.
 
 ## How it fits together
 
@@ -12,7 +12,7 @@ Mobile-first NFL trivia for a small friend group. Each question has many valid a
 
 - **Answers:** [nflverse](https://github.com/nflverse/nflverse-data/releases) CSVs via `scripts/lib/nflverse.ts` (draft picks 1980+, players, season and weekly stats 1999+). Helpers in `scripts/lib/queries.ts`: `draftPicks(filter)`, `seasonsWhere(from, to, filter)`, `playedForTeam(team, from, filter)`. For things nflverse lacks (awards, pre-1999 stats), hand-write the list from a Wikipedia page and cite it in a comment, as in `questions/nfl-mvps.ts`.
 - **Rarity:** total English Wikipedia pageviews since 2016. Player → article goes PFR ID → Wikidata (P3561) when we have an ID, otherwise a Wikipedia search. For ambiguous names, set `wiki: "Exact_Title"` on a hand-written candidate, or add `wiki: { "Jim Miller": "Jim_Miller_(quarterback)" }` to the spec for nflverse-generated answers.
-- `pct` = share of total pageviews in the answer set; `score` = 1–100 rank percentile (100 = rarest).
+- `pct` = share of total pageviews in the answer set; `score` = popularity decile in multiples of 10: the most-viewed tenth of answers score 10, the least-viewed tenth score 100.
 
 ## Adding a question
 
@@ -21,7 +21,7 @@ Mobile-first NFL trivia for a small friend group. Each question has many valid a
    - **most popular / rarest** should pass a gut check.
    - `~ Name → Title (search ...)` lines resolved by search; confirm it's the right person or add a `wiki` override.
    - `⚠` lines are missing articles or bad overrides; fix them.
-3. New questions are appended to the daily rotation. Don't reorder `public/data/index.json`, or past daily numbers shift.
+3. New questions are appended to the daily rotation: daily #n plays questions 7(n−1)+1 through 7n of `public/data/index.json`, wrapping around. Never reorder questions that have already been played, or past daily sets change. Keep the pool ahead of the calendar (7 new questions per day), and mix categories within each block of 7.
 
 ## Gotchas
 

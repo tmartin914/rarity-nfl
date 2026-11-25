@@ -259,15 +259,60 @@ a {
   margin-top: 14px;
 }
 
-/* Result */
-.result {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+/* Daily progress and results */
+.progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
-.result p {
-  margin: 0;
+.progress strong {
+  color: var(--ink);
+}
+
+.card > p {
+  margin-top: 0;
+}
+
+.emoji-row {
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin: 6px 0 0;
+}
+
+.intro {
+  margin: 0 4px 12px;
+}
+
+.recap {
+  padding: 0 16px;
+}
+
+.recap summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.recap summary::-webkit-details-marker {
+  display: none;
+}
+
+.recap summary div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.recap[open] {
+  padding-bottom: 8px;
 }
 
 .score {

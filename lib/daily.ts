@@ -1,5 +1,7 @@
 import type { QuestionIndex, QuestionSummary } from "./types";
 
+export const SET_SIZE = 7;
+
 function dayValue(ymd: string): number {
   const [y, m, d] = ymd.split("-").map(Number);
   return Date.UTC(y, m - 1, d) / 86_400_000;
@@ -15,7 +17,10 @@ export function dailyNumber(index: QuestionIndex, date = today()): number {
   return Math.max(1, dayValue(date) - dayValue(index.launch) + 1);
 }
 
-export function dailyQuestion(index: QuestionIndex, date = today()): QuestionSummary | null {
-  if (!index.questions.length) return null;
-  return index.questions[(dailyNumber(index, date) - 1) % index.questions.length];
+/** Daily #n plays the next SET_SIZE questions in index order, wrapping around. */
+export function dailySet(index: QuestionIndex, date = today()): QuestionSummary[] {
+  const qs = index.questions;
+  if (!qs.length) return [];
+  const start = ((dailyNumber(index, date) - 1) * SET_SIZE) % qs.length;
+  return Array.from({ length: Math.min(SET_SIZE, qs.length) }, (_, i) => qs[(start + i) % qs.length]);
 }

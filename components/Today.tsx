@@ -1,24 +1,131 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { dailyNumber, dailyQuestion } from "@/lib/daily";
+import { dailyNumber, dailySet } from "@/lib/daily";
+import { dayShareText, readDay, saveDay, scoreEmoji, type Result } from "@/lib/results";
 import type { Question, QuestionIndex } from "@/lib/types";
-import { Play } from "./Play";
+import { AnswerList } from "./AnswerList";
+import { QuestionCard } from "./QuestionCard";
+import { ResultCard } from "./ResultCard";
 
 export function Today({ index }: { index: QuestionIndex }) {
-  const [state, setState] = useState<{ question: Question; daily: number } | null>(null);
+  const [day, setDay] = useState(0);
+  const [questions, setQuestions] = useState<Question[] | null>(null);
+  const [results, setResults] = useState<Result[]>([]);
+  /** Index of the result card being shown before moving on, or null while answering. */
+  const [reviewing, setReviewing] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const summary = dailyQuestion(index);
-    if (!summary) return setError("No questions yet.");
-    fetch(`/data/questions/${summary.id}.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((question: Question) => setState({ question, daily: dailyNumber(index) }))
-      .catch((e) => setError(`Couldn’t load today’s question (${e.message}).`));
+    const n = dailyNumber(index);
+    const set = dailySet(index);
+    if (!set.length) return setError("No questions yet.");
+    setDay(n);
+    setResults(readDay(n));
+    Promise.all(
+      set.map((s) => fetch(`/data/questions/${s.id}.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))),
+    )
+      .then(setQuestions)
+      .catch((e) => setError(`Couldn’t load today’s questions (${e.message}).`));
   }, [index]);
 
   if (error) return <p className="error">{error}</p>;
-  if (!state) return <p className="hint">Loading…</p>;
-  return <Play question={state.question} daily={state.daily} />;
+  if (!questions) return <p className="hint">Loading…</p>;
+
+  const total = results.reduce((s, r) => s + r.score, 0);
+  const max = questions.length * 100;
+  const current = results.length;
+
+  const answer = (r: Result) => {
+    const next = [...results, r];
+    saveDay(day, next);
+    setResults(next);
+    setReviewing(current);
+  };
+
+  const share = async () => {
+    const text = dayShareText(day, results, max, location.origin);
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch {
+        // Dismissed or unsupported; copy instead.
+      }
+    }
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+  };
+
+  const progress = (
+    <div className="progress">
+      <span>
+        Daily #{day} · {results.map(scoreEmoji).join("")}
+        {"○".repeat(questions.length - results.length)}
+      </span>
+      <strong>{total} pts</strong>
+    </div>
+  );
+
+  if (reviewing !== null) {
+    const last = reviewing === questions.length - 1;
+    return (
+      <div className="play">
+        {progress}
+        <ResultCard question={questions[reviewing]} result={results[reviewing]}>
+          <button type="button" className="btn primary block" onClick={() => setReviewing(null)}>
+            {last ? "See Total" : "Next Question"}
+          </button>
+        </ResultCard>
+      </div>
+    );
+  }
+
+  if (current < questions.length) {
+    return (
+      <div className="play">
+        {progress}
+        <QuestionCard
+          key={questions[current].id}
+          question={questions[current]}
+          label={`Question ${current + 1} of ${questions.length} · ${questions[current].category}`}
+          onDone={answer}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="play">
+      <section className="card total-card">
+        <p className="field-label">Daily #{day} · Final Score</p>
+        <p className="score">
+          {total}
+          <span className="muted"> / {max}</span>
+        </p>
+        <p className="emoji-row">{results.map(scoreEmoji).join(" ")}</p>
+        <button type="button" className="btn primary block" onClick={share}>
+          {copied ? "Copied!" : "Share Result"}
+        </button>
+        <p className="hint">Come back tomorrow for a new set. Tap a question to see every answer.</p>
+      </section>
+
+      {questions.map((q, i) => {
+        const r = results[i];
+        return (
+          <details key={q.id} className="card recap">
+            <summary>
+              <div>
+                <small className="muted">{q.prompt}</small>
+                <strong>{r.gaveUp ? "Gave up" : r.answer}</strong>
+              </div>
+              <span className="badge on">{r.score}</span>
+            </summary>
+            <AnswerList answers={q.answers} mine={r.answer} />
+          </details>
+        );
+      })}
+    </div>
+  );
 }
