@@ -39,7 +39,7 @@
     },
     {
       "id": "alabama-first-round",
-      "prompt": "Name an Alabama player drafted in the 1st round",
+      "prompt": "Name an Alabama player drafted in the 1st round since 1980",
       "category": "Draft",
       "answerCount": 67
     },
@@ -57,31 +57,31 @@
     },
     {
       "id": "first-overall-picks",
-      "prompt": "Name a No. 1 overall draft pick",
+      "prompt": "Name a No. 1 overall draft pick since 1980",
       "category": "Draft",
       "answerCount": 47
     },
     {
       "id": "catches-100-season",
-      "prompt": "Name a player with a 100-catch season",
+      "prompt": "Name a player with a 100-catch season since 1999",
       "category": "Stats",
       "answerCount": 74
     },
     {
       "id": "kicker-60-yards",
-      "prompt": "Name a kicker who made a 60-yard field goal",
+      "prompt": "Name a kicker who made a 60-yard field goal since 1999",
       "category": "Stats",
       "answerCount": 33
     },
     {
       "id": "mr-irrelevant",
-      "prompt": "Name a Mr. Irrelevant (last pick of the draft)",
+      "prompt": "Name a Mr. Irrelevant (last pick of the draft) since 1980",
       "category": "Draft",
       "answerCount": 47
     },
     {
       "id": "sacks-15-season",
-      "prompt": "Name a player with a 15-sack season",
+      "prompt": "Name a player with a 15-sack season since 1999",
       "category": "Stats",
       "answerCount": 46
     },
@@ -93,13 +93,13 @@
     },
     {
       "id": "qb-35-td-season",
-      "prompt": "Name a QB with a 35-touchdown passing season",
+      "prompt": "Name a QB with a 35-touchdown passing season since 1999",
       "category": "Stats",
       "answerCount": 26
     },
     {
       "id": "ohio-state-first-round",
-      "prompt": "Name an Ohio State player drafted in the 1st round",
+      "prompt": "Name an Ohio State player drafted in the 1st round since 1980",
       "category": "Draft",
       "answerCount": 69
     },
@@ -111,7 +111,7 @@
     },
     {
       "id": "receivers-1500-season",
-      "prompt": "Name a player with a 1,500-yard receiving season",
+      "prompt": "Name a player with a 1,500-yard receiving season since 1999",
       "category": "Stats",
       "answerCount": 31
     },
@@ -123,7 +123,7 @@
     },
     {
       "id": "te-1000-yards",
-      "prompt": "Name a tight end with a 1,000-yard receiving season",
+      "prompt": "Name a tight end with a 1,000-yard receiving season since 1999",
       "category": "Stats",
       "answerCount": 18
     },
@@ -141,13 +141,13 @@
     },
     {
       "id": "lsu-first-round",
-      "prompt": "Name an LSU player drafted in the 1st round",
+      "prompt": "Name an LSU player drafted in the 1st round since 1980",
       "category": "Draft",
       "answerCount": 38
     },
     {
       "id": "passing-4500-season",
-      "prompt": "Name a QB with a 4,500-yard passing season",
+      "prompt": "Name a QB with a 4,500-yard passing season since 1999",
       "category": "Stats",
       "answerCount": 30
     },
@@ -165,7 +165,7 @@
     },
     {
       "id": "rushing-1500-season",
-      "prompt": "Name a player with a 1,500-yard rushing season",
+      "prompt": "Name a player with a 1,500-yard rushing season since 1999",
       "category": "Stats",
       "answerCount": 38
     },
@@ -189,7 +189,7 @@
     },
     {
       "id": "int-8-season",
-      "prompt": "Name a player with 8 interceptions in a season",
+      "prompt": "Name a player with 8 interceptions in a season since 1999",
       "category": "Stats",
       "answerCount": 39
     },
@@ -201,13 +201,13 @@
     },
     {
       "id": "georgia-first-round",
-      "prompt": "Name a Georgia player drafted in the 1st round",
+      "prompt": "Name a Georgia player drafted in the 1st round since 1980",
       "category": "Draft",
       "answerCount": 45
     },
     {
       "id": "scrimmage-2000-season",
-      "prompt": "Name a player with 2,000 scrimmage yards in a season",
+      "prompt": "Name a player with 2,000 scrimmage yards in a season since 1999",
       "category": "Stats",
       "answerCount": 29
     },
@@ -225,13 +225,13 @@
     },
     {
       "id": "usc-first-round",
-      "prompt": "Name a USC player drafted in the 1st round",
+      "prompt": "Name a USC player drafted in the 1st round since 1980",
       "category": "Draft",
       "answerCount": 56
     },
     {
       "id": "rec-14-td-season",
-      "prompt": "Name a player with 14 receiving TDs in a season",
+      "prompt": "Name a player with 14 receiving TDs in a season since 1999",
       "category": "Stats",
       "answerCount": 23
     },
@@ -267,13 +267,13 @@
     },
     {
       "id": "miami-first-round",
-      "prompt": "Name a Miami (FL) player drafted in the 1st round",
+      "prompt": "Name a Miami (FL) player drafted in the 1st round since 1980",
       "category": "Draft",
       "answerCount": 58
     },
     {
       "id": "qb-rush-600-season",
-      "prompt": "Name a QB with a 600-yard rushing season",
+      "prompt": "Name a QB with a 600-yard rushing season since 1999",
       "category": "Stats",
       "answerCount": 15
     },
@@ -285,13 +285,13 @@
     },
     {
       "id": "patriots-first-round",
-      "prompt": "Name a Patriots 1st-round draft pick",
+      "prompt": "Name a Patriots 1st-round draft pick since 1980",
       "category": "Draft",
       "answerCount": 50
     },
     {
       "id": "rushing-15-td-season",
-      "prompt": "Name a player with 15 rushing TDs in a season",
+      "prompt": "Name a player with 15 rushing TDs in a season since 1999",
       "category": "Stats",
       "answerCount": 37
     }

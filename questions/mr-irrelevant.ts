@@ -3,7 +3,7 @@ import { draftPicks, num } from "../scripts/lib/queries";
 
 export default defineQuestion({
   id: "mr-irrelevant",
-  prompt: "Name a Mr. Irrelevant (last pick of the draft)",
+  prompt: "Name a Mr. Irrelevant (last pick of the draft) since 1980",
   category: "Draft",
   note: "NFL Draft, 1980 to present.",
   candidates: () =>
