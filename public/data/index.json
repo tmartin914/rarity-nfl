@@ -1,0 +1,65 @@
+{
+  "launch": "2026-11-24",
+  "questions": [
+    {
+      "id": "browns-qbs",
+      "prompt": "Name a QB who threw a pass for the Browns since 1999",
+      "category": "Team",
+      "answerCount": 47
+    },
+    {
+      "id": "nfl-mvps",
+      "prompt": "Name an NFL MVP",
+      "category": "Awards",
+      "answerCount": 51
+    },
+    {
+      "id": "qb-first-round",
+      "prompt": "Name a QB drafted in the 1st round since 2000",
+      "category": "Draft",
+      "answerCount": 79
+    },
+    {
+      "id": "rushers-1000-2010s",
+      "prompt": "Name a player with a 1,000-yard rushing season in the 2010s",
+      "category": "Stats",
+      "answerCount": 61
+    },
+    {
+      "id": "bears-qbs",
+      "prompt": "Name a QB who threw a pass for the Bears since 1999",
+      "category": "Team",
+      "answerCount": 37
+    },
+    {
+      "id": "super-bowl-mvps",
+      "prompt": "Name a Super Bowl MVP",
+      "category": "Awards",
+      "answerCount": 50
+    },
+    {
+      "id": "alabama-first-round",
+      "prompt": "Name an Alabama player drafted in the 1st round",
+      "category": "Draft",
+      "answerCount": 67
+    },
+    {
+      "id": "catches-100-season",
+      "prompt": "Name a player with a 100-catch season",
+      "category": "Stats",
+      "answerCount": 74
+    },
+    {
+      "id": "hall-of-famers-drafted",
+      "prompt": "Name a Pro Football Hall of Famer drafted since 1980",
+      "category": "Awards",
+      "answerCount": 102
+    },
+    {
+      "id": "sacks-15-season",
+      "prompt": "Name a player with a 15-sack season",
+      "category": "Stats",
+      "answerCount": 46
+    }
+  ]
+}

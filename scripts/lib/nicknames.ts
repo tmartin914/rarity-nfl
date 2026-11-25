@@ -1,0 +1,23 @@
+/** Nicknames accepted as answers, keyed by the name nflverse or the spec uses. Applies to every question. */
+export const NICKNAMES: Record<string, string[]> = {
+  "Robert Griffin III": ["RG3", "RGIII"],
+  "Odell Beckham Jr.": ["OBJ"],
+  "LaDainian Tomlinson": ["LT"],
+  "Lawrence Taylor": ["LT"],
+  "Johnny Manziel": ["Johnny Football"],
+  "Marshawn Lynch": ["Beast Mode"],
+  "Chris Wells": ["Beanie Wells"],
+  "Christian McCaffrey": ["CMC"],
+  "Calvin Johnson": ["Megatron"],
+  "Chad Johnson": ["Chad Ochocinco", "Ochocinco"],
+  "Deion Sanders": ["Prime Time", "Neon Deion"],
+  "Jerome Bettis": ["The Bus"],
+  "Maurice Jones-Drew": ["MJD"],
+  "Kenneth Walker III": ["Ken Walker"],
+  "Tom Brady": ["TB12"],
+  "Walter Payton": ["Sweetness"],
+  "Terrell Owens": ["T.O."],
+  "Mitchell Trubisky": ["Mitch Trubisky"],
+  "Matthew Stafford": ["Matt Stafford"],
+  "Dorian Thompson-Robinson": ["DTR"],
+};

@@ -1,0 +1,378 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f6f3;
+  --panel: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #e6e4df;
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+  --accent-soft: #e7f6f4;
+  --field: #ffffff;
+  --tab-track: #ecebe6;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.06);
+  --err-ink: #b42318;
+  --err-bg: #fef3f2;
+  --err-line: #fecdca;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #070b16;
+  --panel: #12182b;
+  --ink: #f4f7fb;
+  --muted: #93a0b8;
+  --line: #2a3550;
+  --accent: #3ee0ff;
+  --accent-ink: #041018;
+  --accent-soft: #12343c;
+  --field: #1a2338;
+  --tab-track: #1a2338;
+  --shadow: none;
+  --err-ink: #ffb4ab;
+  --err-bg: #3a2022;
+  --err-line: #5c3030;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #070b16;
+    --panel: #12182b;
+    --ink: #f4f7fb;
+    --muted: #93a0b8;
+    --line: #2a3550;
+    --accent: #3ee0ff;
+    --accent-ink: #041018;
+    --accent-soft: #12343c;
+    --field: #1a2338;
+    --tab-track: #1a2338;
+    --shadow: none;
+    --err-ink: #ffb4ab;
+    --err-bg: #3a2022;
+    --err-line: #5c3030;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom));
+}
+
+/* Header */
+.header {
+  margin-bottom: 16px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+.theme-toggle {
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--ink);
+  border-radius: 999px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--tab-track);
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.tabs a {
+  text-align: center;
+  padding: 8px 16px;
+  border-radius: 9px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tabs a.on {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+/* Cards */
+.card {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 16px;
+}
+
+.play {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.prompt-card h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Guessing */
+.guess-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.guess-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: var(--field);
+  font-size: 16px;
+}
+
+.guess-form input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.misses {
+  margin-top: 10px;
+}
+
+.error {
+  margin: 0;
+  color: var(--err-ink);
+  background: var(--err-bg);
+  border: 1px solid var(--err-line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.link {
+  border: none;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 12px 0 0;
+  font-size: 13px;
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn.primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.block {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* Result */
+.result {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.result p {
+  margin: 0;
+}
+
+.score {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 4px !important;
+}
+
+.score .muted {
+  font-size: 20px;
+}
+
+/* Answer list */
+.list-head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.answers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.answers li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 8px;
+  margin: 0 -8px;
+  border-top: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.answers li div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.answers small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.answers li.mine {
+  background: var(--accent-soft);
+  border-top-color: transparent;
+}
+
+.nums {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* All questions */
+.question-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.question-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.question-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.question-row .field-label {
+  margin: 0;
+}
+
+.question-row small {
+  font-size: 12px;
+}
+
+.badge {
+  flex-shrink: 0;
+  min-width: 48px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.badge.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
