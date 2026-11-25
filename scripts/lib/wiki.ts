@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { CACHE_DIR } from "./nflverse";
 import { normalize } from "../../lib/match";
@@ -17,7 +17,12 @@ function cacheFile<T>(name: string): { data: Record<string, T>; save: () => void
   mkdirSync(CACHE_DIR, { recursive: true });
   const path = join(CACHE_DIR, name);
   const data = existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as Record<string, T>) : {};
-  return { data, save: () => writeFileSync(path, JSON.stringify(data)) };
+  // Write then rename, so killing a long run mid-save can't corrupt the cache.
+  const save = () => {
+    writeFileSync(`${path}.tmp`, JSON.stringify(data));
+    renameSync(`${path}.tmp`, path);
+  };
+  return { data, save };
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

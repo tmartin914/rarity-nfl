@@ -8,6 +8,7 @@
     "start": "next start -p 3001",
     "typecheck": "tsc --noEmit",
     "questions": "tsx scripts/build-questions.ts",
+    "prefetch": "caffeinate -i tsx scripts/prefetch.ts",
     "deploy": "next build && wrangler pages deploy --branch main",
     "db:migrate": "wrangler d1 migrations apply rarity-nfl --remote",
     "stats": "tsx scripts/stats.ts"
