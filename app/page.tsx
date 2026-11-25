@@ -1,6 +1,6 @@
-import { Today } from "@/components/Today";
+import { Home } from "@/components/Home";
 import { readIndex } from "@/lib/data";
 
 export default function Page() {
-  return <Today index={readIndex()} />;
+  return <Home index={readIndex()} />;
 }

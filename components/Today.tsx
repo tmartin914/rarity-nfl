@@ -6,7 +6,9 @@ import {
   dayShareText,
   questionStart,
   readDay,
+  readReviewing,
   saveDay,
+  saveReviewing,
   scoreEmoji,
   SECONDS_PER_QUESTION,
   type Result,
@@ -29,8 +31,11 @@ export function Today({ index }: { index: QuestionIndex }) {
     const n = dailyNumber(index);
     const set = dailySet(index);
     if (!set.length) return setError("No questions yet.");
+    const saved = readDay(n);
+    const review = readReviewing(n);
     setDay(n);
-    setResults(readDay(n));
+    setResults(saved);
+    setReviewing(review !== null && review < saved.length ? review : null);
     Promise.all(
       set.map((s) => fetch(`/data/questions/${s.id}.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))),
     )
@@ -56,8 +61,14 @@ export function Today({ index }: { index: QuestionIndex }) {
   const answer = (r: Result) => {
     const next = [...results, r];
     saveDay(day, next);
+    saveReviewing(day, current);
     setResults(next);
     setReviewing(current);
+  };
+
+  const moveOn = () => {
+    saveReviewing(day, null);
+    setReviewing(null);
   };
 
   const share = async () => {
@@ -90,7 +101,7 @@ export function Today({ index }: { index: QuestionIndex }) {
       <div className="play">
         {progress}
         <ResultCard question={questions[reviewing]} result={results[reviewing]}>
-          <button type="button" className="btn primary block" onClick={() => setReviewing(null)}>
+          <button type="button" className="btn primary block" onClick={moveOn}>
             {last ? "See Total" : "Next Question"}
           </button>
         </ResultCard>
@@ -107,6 +118,7 @@ export function Today({ index }: { index: QuestionIndex }) {
           question={questions[current]}
           label={`Question ${current + 1} of ${questions.length} · ${questions[current].category}`}
           deadline={deadline}
+          missesKey={`rarity-nfl-day-${day}-misses-${current}`}
           onDone={answer}
         />
       </div>

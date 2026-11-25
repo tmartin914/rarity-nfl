@@ -10,17 +10,31 @@ export function QuestionCard({
   question,
   label,
   deadline,
+  missesKey,
   onDone,
 }: {
   question: Question;
   label: string;
   /** Epoch ms when time runs out. No timer if omitted. */
   deadline?: number;
+  /** localStorage key that keeps wrong guesses across refreshes. */
+  missesKey?: string;
   onDone: (r: Result) => void;
 }) {
   const match = useMemo(() => buildMatcher(question.answers), [question]);
   const [guess, setGuess] = useState("");
-  const [misses, setMisses] = useState<string[]>([]);
+  const [misses, setMisses] = useState<string[]>(() => {
+    if (!missesKey) return [];
+    try {
+      return JSON.parse(localStorage.getItem(missesKey) ?? "[]");
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    if (missesKey) localStorage.setItem(missesKey, JSON.stringify(misses));
+  }, [missesKey, misses]);
   const [now, setNow] = useState(() => Date.now());
   const done = useRef(false);
 

@@ -10,6 +10,18 @@ export type Result = {
 
 export const SECONDS_PER_QUESTION = 30;
 
+/** Which result card daily #n is showing, so a refresh lands back on it instead of skipping ahead. */
+export function readReviewing(n: number): number | null {
+  const v = localStorage.getItem(`rarity-nfl-day-${n}-reviewing`);
+  return v === null ? null : Number(v);
+}
+
+export function saveReviewing(n: number, i: number | null) {
+  const key = `rarity-nfl-day-${n}-reviewing`;
+  if (i === null) localStorage.removeItem(key);
+  else localStorage.setItem(key, String(i));
+}
+
 /** When question i of daily #n was first shown, so reloading doesn't reset the clock. */
 export function questionStart(n: number, i: number): number {
   const key = `rarity-nfl-day-${n}-start-${i}`;
