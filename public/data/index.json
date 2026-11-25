@@ -126,6 +126,174 @@
       "prompt": "Name a tight end with a 1,000-yard receiving season",
       "category": "Stats",
       "answerCount": 18
+    },
+    {
+      "id": "cowboys-qbs",
+      "prompt": "Name a QB who threw a pass for the Cowboys since 1999",
+      "category": "Team",
+      "answerCount": 28
+    },
+    {
+      "id": "dpoy-winners",
+      "prompt": "Name an NFL Defensive Player of the Year",
+      "category": "Awards",
+      "answerCount": 43
+    },
+    {
+      "id": "lsu-first-round",
+      "prompt": "Name an LSU player drafted in the 1st round",
+      "category": "Draft",
+      "answerCount": 38
+    },
+    {
+      "id": "passing-4500-season",
+      "prompt": "Name a QB with a 4,500-yard passing season",
+      "category": "Stats",
+      "answerCount": 30
+    },
+    {
+      "id": "steelers-rbs",
+      "prompt": "Name a running back who had a carry for the Steelers since 1999",
+      "category": "Team",
+      "answerCount": 52
+    },
+    {
+      "id": "heisman-winners",
+      "prompt": "Name a Heisman Trophy winner since 1980",
+      "category": "Awards",
+      "answerCount": 46
+    },
+    {
+      "id": "rushing-1500-season",
+      "prompt": "Name a player with a 1,500-yard rushing season",
+      "category": "Stats",
+      "answerCount": 38
+    },
+    {
+      "id": "dolphins-qbs",
+      "prompt": "Name a QB who threw a pass for the Dolphins since 1999",
+      "category": "Team",
+      "answerCount": 37
+    },
+    {
+      "id": "oroy-winners",
+      "prompt": "Name an NFL Offensive Rookie of the Year",
+      "category": "Awards",
+      "answerCount": 69
+    },
+    {
+      "id": "top-5-picks-2010s",
+      "prompt": "Name a top-5 draft pick since 2010",
+      "category": "Draft",
+      "answerCount": 85
+    },
+    {
+      "id": "int-8-season",
+      "prompt": "Name a player with 8 interceptions in a season",
+      "category": "Stats",
+      "answerCount": 39
+    },
+    {
+      "id": "packers-wrs",
+      "prompt": "Name a wide receiver who caught a pass for the Packers since 1999",
+      "category": "Team",
+      "answerCount": 61
+    },
+    {
+      "id": "georgia-first-round",
+      "prompt": "Name a Georgia player drafted in the 1st round",
+      "category": "Draft",
+      "answerCount": 45
+    },
+    {
+      "id": "scrimmage-2000-season",
+      "prompt": "Name a player with 2,000 scrimmage yards in a season",
+      "category": "Stats",
+      "answerCount": 29
+    },
+    {
+      "id": "vikings-qbs",
+      "prompt": "Name a QB who threw a pass for the Vikings since 1999",
+      "category": "Team",
+      "answerCount": 32
+    },
+    {
+      "id": "super-bowl-starting-qbs",
+      "prompt": "Name a QB who started a Super Bowl",
+      "category": "Awards",
+      "answerCount": 69
+    },
+    {
+      "id": "usc-first-round",
+      "prompt": "Name a USC player drafted in the 1st round",
+      "category": "Draft",
+      "answerCount": 56
+    },
+    {
+      "id": "rec-14-td-season",
+      "prompt": "Name a player with 14 receiving TDs in a season",
+      "category": "Stats",
+      "answerCount": 23
+    },
+    {
+      "id": "patriots-wrs",
+      "prompt": "Name a wide receiver who caught a pass for the Patriots since 1999",
+      "category": "Team",
+      "answerCount": 84
+    },
+    {
+      "id": "droy-winners",
+      "prompt": "Name an NFL Defensive Rookie of the Year",
+      "category": "Awards",
+      "answerCount": 60
+    },
+    {
+      "id": "rb-first-round-2000s",
+      "prompt": "Name a running back drafted in the 1st round in the 2000s",
+      "category": "Draft",
+      "answerCount": 32
+    },
+    {
+      "id": "commanders-qbs",
+      "prompt": "Name a QB who threw a pass for Washington since 1999",
+      "category": "Team",
+      "answerCount": 36
+    },
+    {
+      "id": "opoy-winners",
+      "prompt": "Name an NFL Offensive Player of the Year",
+      "category": "Awards",
+      "answerCount": 44
+    },
+    {
+      "id": "miami-first-round",
+      "prompt": "Name a Miami (FL) player drafted in the 1st round",
+      "category": "Draft",
+      "answerCount": 58
+    },
+    {
+      "id": "qb-rush-600-season",
+      "prompt": "Name a QB with a 600-yard rushing season",
+      "category": "Stats",
+      "answerCount": 15
+    },
+    {
+      "id": "broncos-qbs",
+      "prompt": "Name a QB who threw a pass for the Broncos since 1999",
+      "category": "Team",
+      "answerCount": 28
+    },
+    {
+      "id": "patriots-first-round",
+      "prompt": "Name a Patriots 1st-round draft pick",
+      "category": "Draft",
+      "answerCount": 50
+    },
+    {
+      "id": "rushing-15-td-season",
+      "prompt": "Name a player with 15 rushing TDs in a season",
+      "category": "Stats",
+      "answerCount": 37
     }
   ]
 }

@@ -25,7 +25,7 @@ Mobile-first NFL trivia for a small friend group, inspired by krillion.io. Each 
 
 ## Gotchas
 
-- The Wikimedia pageviews API rate-limits hard (429 with ~45s Retry-After). The script goes one request per second and caches every result in `.cache/`, so a killed build resumes where it left off. A first build of a big question can take several minutes; don't pipe its output through `grep`/`tail`, or progress is hidden.
+- The Wikimedia pageviews API rate-limits hard (429 with ~45s Retry-After), much harder without contact info in the User-Agent, so keep the repo URL in `UA` in `scripts/lib/wiki.ts`. The script goes one request per second and caches every result in `.cache/`, so a killed build resumes where it left off. The pageview window is pinned (`VIEWS_TO`); moving it refetches every player and changes scores of played questions. A first build of a big question can take several minutes; don't pipe its output through `grep`/`tail`, or progress is hidden.
 - Pageviews measure overall fame, not fame for this question. A backup QB who's famous for something else (Nick Foles on the Bears, Doug Pederson on the Browns) will look common. Fix with a `wiki` override only if the article is wrong; otherwise accept it.
 - `next dev` needs to run outside the Cursor sandbox (it calls `os.networkInterfaces`).
 - Don't use Python in this repo.

@@ -43,6 +43,17 @@ export async function playedForTeam(team: string, from: number, filter: (r: Row)
   return [...bySeason].map(([gsisId, p]) => ({ name: p.name, gsisId, detail: yearSpan(p.years) }));
 }
 
+/** Hand-written award lists: one "YYYY Name" per line. Repeat winners merge into one answer. */
+export function yearList(text: string): Candidate[] {
+  return text
+    .trim()
+    .split("\n")
+    .map((line) => {
+      const [, year, name] = line.trim().match(/^(\d{4})\s+(.+)$/)!;
+      return { name, detail: year };
+    });
+}
+
 function yearSpan(years: number[]): string {
   const parts: string[] = [];
   let start = years[0];

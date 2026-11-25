@@ -3,11 +3,15 @@ import { join } from "node:path";
 import { CACHE_DIR } from "./nflverse";
 import { normalize } from "../../lib/match";
 
-const UA = "rarity-nfl/0.1 (personal trivia project)";
+const UA = "rarity-nfl/0.1 (https://github.com/tmartin914/rarity-nfl; personal trivia project)";
 const headers = { "User-Agent": UA, "Api-User-Agent": UA };
 
-/** Pageviews are summed from this month through the last full month. */
+/**
+ * Pageviews are summed over this fixed window. It's pinned so the cache stays valid and played
+ * questions keep their scores; moving VIEWS_TO refetches every player (about an hour).
+ */
 const VIEWS_FROM = "20160101";
+const VIEWS_TO = "20261031";
 
 function cacheFile<T>(name: string): { data: Record<string, T>; save: () => void } {
   mkdirSync(CACHE_DIR, { recursive: true });
@@ -104,15 +108,9 @@ export async function canonicalTitles(titles: string[]): Promise<Map<string, str
   return out;
 }
 
-function lastFullMonthEnd(): string {
-  const d = new Date();
-  d.setDate(0);
-  return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
-}
-
-/** Total English Wikipedia pageviews (humans only) per title since 2016. */
+/** Total English Wikipedia pageviews (humans only) per title over the pinned window. */
 export async function pageviews(titles: string[]): Promise<Map<string, number>> {
-  const end = lastFullMonthEnd();
+  const end = VIEWS_TO;
   const cache = cacheFile<number>(`pageviews-${VIEWS_FROM}-${end}.json`);
   const missing = [...new Set(titles)].filter((t) => !(t in cache.data));
 
