@@ -13,6 +13,7 @@ import {
   SECONDS_PER_QUESTION,
   type Result,
 } from "@/lib/results";
+import { trackAnswer } from "@/lib/track";
 import type { Question, QuestionIndex } from "@/lib/types";
 import { AnswerList } from "./AnswerList";
 import { QuestionCard } from "./QuestionCard";
@@ -59,6 +60,11 @@ export function Today({ index }: { index: QuestionIndex }) {
   const max = questions.length * 100;
 
   const answer = (r: Result) => {
+    let misses: string[] = [];
+    try {
+      misses = JSON.parse(localStorage.getItem(`rarity-nfl-day-${day}-misses-${current}`) ?? "[]");
+    } catch {}
+    trackAnswer(day, current, questions[current].id, r, misses);
     const next = [...results, r];
     saveDay(day, next);
     saveReviewing(day, current);

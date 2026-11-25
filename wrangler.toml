@@ -1,0 +1,9 @@
+name = "rarity-nfl"
+pages_build_output_dir = "out"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rarity-nfl"
+database_id = "141c82f1-af3e-4a6d-99af-32adaf500bd7"
+migrations_dir = "db/migrations"
