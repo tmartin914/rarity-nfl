@@ -1,0 +1,45 @@
+import { defineQuestion } from "../scripts/lib/spec";
+
+// North American covers, from https://en.wikipedia.org/wiki/Madden_NFL and EA's Madden NFL 27 announcement.
+const covers: [string, string][] = [
+  ["Madden NFL 2000", "Barry Sanders"],
+  ["Madden NFL 2001", "Eddie George"],
+  ["Madden NFL 2002", "Daunte Culpepper"],
+  ["Madden NFL 2003", "Marshall Faulk"],
+  ["Madden NFL 2004", "Michael Vick"],
+  ["Madden NFL 2005", "Ray Lewis"],
+  ["Madden NFL 06", "Donovan McNabb"],
+  ["Madden NFL 07", "Shaun Alexander"],
+  ["Madden NFL 08", "Vince Young"],
+  ["Madden NFL 09", "Brett Favre"],
+  ["Madden NFL 10", "Larry Fitzgerald"],
+  ["Madden NFL 10", "Troy Polamalu"],
+  ["Madden NFL 11", "Drew Brees"],
+  ["Madden NFL 12", "Peyton Hillis"],
+  ["Madden NFL 12", "Marshall Faulk"],
+  ["Madden NFL 13", "Calvin Johnson"],
+  ["Madden NFL 25 (2013)", "Barry Sanders"],
+  ["Madden NFL 15", "Richard Sherman"],
+  ["Madden NFL 16", "Odell Beckham Jr."],
+  ["Madden NFL 17", "Rob Gronkowski"],
+  ["Madden NFL 18", "Tom Brady"],
+  ["Madden NFL 19", "Antonio Brown"],
+  ["Madden NFL 20", "Patrick Mahomes"],
+  ["Madden NFL 21", "Lamar Jackson"],
+  ["Madden NFL 22", "Tom Brady"],
+  ["Madden NFL 22", "Patrick Mahomes"],
+  ["Madden NFL 23", "John Madden"],
+  ["Madden NFL 24", "Josh Allen"],
+  ["Madden NFL 25 (2024)", "Christian McCaffrey"],
+  ["Madden NFL 26", "Saquon Barkley"],
+  ["Madden NFL 27", "Caleb Williams"],
+];
+
+export default defineQuestion({
+  id: "madden-covers",
+  prompt: "Name a Madden cover star",
+  category: "Pop Culture",
+  note: "North American covers, Madden NFL 2000 to present. John Madden counts for Madden 23.",
+  wiki: { "Josh Allen": "Josh_Allen_(quarterback)", "Antonio Brown": "Antonio_Brown" },
+  candidates: () => covers.map(([game, name]) => ({ name, detail: game })),
+});

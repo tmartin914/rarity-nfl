@@ -11,7 +11,7 @@ Mobile-first NFL trivia for a small friend group, inspired by krillion.io. Each 
 ## Data sources
 
 - **Answers:** [nflverse](https://github.com/nflverse/nflverse-data/releases) CSVs via `scripts/lib/nflverse.ts` (draft picks 1980+, players, season and weekly stats 1999+). Helpers in `scripts/lib/queries.ts`: `draftPicks(filter)`, `seasonsWhere(from, to, filter)`, `playedForTeam(team, from, filter)`. For things nflverse lacks (awards, pre-1999 stats), hand-write the list from a Wikipedia page and cite it in a comment, as in `questions/nfl-mvps.ts`.
-- **Rarity:** total English Wikipedia pageviews since 2016. Player → article goes PFR ID → Wikidata (P3561) when we have an ID, otherwise a Wikipedia search. For ambiguous names, set `wiki: "Exact_Title"` on a hand-written candidate, or add `wiki: { "Jim Miller": "Jim_Miller_(quarterback)" }` to the spec for nflverse-generated answers.
+- **Rarity:** total English Wikipedia pageviews since 2016. Player → article goes PFR ID → Wikidata (P3561) when we have an ID, otherwise a Wikipedia search. For ambiguous names, set `wiki: "Exact_Title"` on a hand-written candidate, or add `wiki: { "Jim Miller": "Jim_Miller_(quarterback)" }` to the spec for nflverse-generated answers. Use `"none"` for a player with no article (so search doesn't grab a namesake), and `formerTitles` when a recent rename left the pageview history under the old title.
 - `pct` = share of total pageviews in the answer set; `score` = popularity decile in multiples of 10: the most-viewed tenth of answers score 10, the least-viewed tenth score 100.
 
 ## Adding a question

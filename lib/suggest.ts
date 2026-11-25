@@ -61,6 +61,7 @@ export function positionGroup(position: string): string {
   if (["DE", "DT", "NT"].includes(position)) return "dl";
   if (["LB", "OLB", "ILB"].includes(position)) return "lb";
   if (["DB", "CB", "S"].includes(position)) return "db";
+  if (position === "HC") return "hc";
   return "st";
 }
 

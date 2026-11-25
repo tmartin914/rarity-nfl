@@ -64,10 +64,11 @@ async function merge(cands: Candidate[]): Promise<Merged[]> {
 
 async function resolveTitles(list: Merged[]): Promise<Map<Merged, string>> {
   const byPfr = await titlesForPfrIds(list.filter((m) => m.pfrId && !m.wiki).map((m) => m.pfrId!));
-  const overrides = await canonicalTitles(list.filter((m) => m.wiki).map((m) => m.wiki!));
+  const overrides = await canonicalTitles(list.filter((m) => m.wiki && m.wiki !== "none").map((m) => m.wiki!));
   const out = new Map<Merged, string>();
   const searched = new Map<Merged, string>();
   for (const m of list) {
+    if (m.wiki === "none") continue;
     if (m.wiki && !overrides.get(m.wiki)) {
       console.log(`  ⚠ wiki "${m.wiki}" for ${m.name} is missing or a disambiguation page`);
     }
@@ -125,15 +126,20 @@ async function build(spec: QuestionSpec): Promise<QuestionSummary> {
   if (!merged.length) throw new Error(`${spec.id}: no candidates`);
 
   const titles = await resolveTitles(merged);
-  const views = await pageviews([...titles.values()]);
+  const formerTitles = Object.values(spec.formerTitles ?? {});
+  const views = await pageviews([...titles.values(), ...formerTitles]);
   const missing = merged.filter((m) => !titles.has(m)).map((m) => m.name);
+  const viewsOf = (m: Merged) => {
+    const former = spec.formerTitles?.[m.name];
+    return (views.get(titles.get(m) ?? "") ?? 0) + (former ? views.get(former) ?? 0 : 0);
+  };
 
   const question: Question = {
     id: spec.id,
     prompt: spec.prompt,
     category: spec.category,
     ...(spec.note ? { note: spec.note } : {}),
-    answers: score(merged.map((m) => ({ m, views: views.get(titles.get(m) ?? "") ?? 0 }))),
+    answers: score(merged.map((m) => ({ m, views: viewsOf(m) }))),
   };
 
   mkdirSync(join(OUT, "questions"), { recursive: true });
@@ -178,8 +184,9 @@ async function main() {
 }
 
 /**
- * Autocomplete list: every nflverse player plus every answer, so suggestions fix spelling
- * without revealing which names are valid. nflverse is thin before 1970, hence the answers.
+ * Autocomplete list: every nflverse player, every head coach since 1999, plus every answer, so
+ * suggestions fix spelling without revealing which names are valid. nflverse is thin before 1970,
+ * hence the answers.
  */
 async function writePlayerNames(index: QuestionIndex) {
   const players: PlayerEntry[] = [];
@@ -192,6 +199,16 @@ async function writePlayerNames(index: QuestionIndex) {
     seen.add(key);
     names.add(normalize(p.display_name));
     players.push(entry);
+  }
+  const coachYears = new Map<string, number[]>();
+  for (const g of await nflverse.games()) {
+    for (const coach of [g.home_coach, g.away_coach]) {
+      if (coach) coachYears.set(coach, [...(coachYears.get(coach) ?? []), +g.season]);
+    }
+  }
+  for (const [coach, years] of coachYears) {
+    names.add(normalize(coach));
+    players.push([coach, "HC", Math.min(...years), Math.max(...years)]);
   }
   const addBare = (name: string) => {
     const key = normalize(name);

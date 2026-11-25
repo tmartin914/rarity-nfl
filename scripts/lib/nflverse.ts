@@ -9,21 +9,22 @@ export type Row = Record<string, string>;
 
 const memo = new Map<string, Row[]>();
 
-async function loadCsv(tag: string, file: string): Promise<Row[]> {
-  const key = `${tag}/${file}`;
-  const hit = memo.get(key);
+const loadCsv = (tag: string, file: string) => loadUrl(`${BASE}/${tag}/${file}`, file);
+
+async function loadUrl(url: string, file: string): Promise<Row[]> {
+  const hit = memo.get(file);
   if (hit) return hit;
 
   mkdirSync(CACHE_DIR, { recursive: true });
   const path = join(CACHE_DIR, file);
   if (!existsSync(path)) {
     process.stdout.write(`  downloading ${file}\n`);
-    const res = await fetch(`${BASE}/${tag}/${file}`);
+    const res = await fetch(url);
     if (!res.ok) throw new Error(`nflverse ${file}: HTTP ${res.status}`);
     writeFileSync(path, await res.text());
   }
   const rows = parse(readFileSync(path, "utf8"), { columns: true, skip_empty_lines: true }) as Row[];
-  memo.set(key, rows);
+  memo.set(file, rows);
   return rows;
 }
 
@@ -48,6 +49,9 @@ export const nflverse = {
 
   /** One row per player per game (1999+), with `team` and `season_type` (REG/POST). Use for team-specific questions. */
   weeklyStats: (season: number) => loadCsv("stats_player", `stats_player_week_${season}.csv`),
+
+  /** One row per game since 1999 (REG and playoffs): teams, scores, starting QBs, head coaches, stadium. Raiders are OAK then LV. */
+  games: () => loadUrl("https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv", "games.csv"),
 };
 
 export type Nflverse = typeof nflverse;

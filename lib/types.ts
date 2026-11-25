@@ -1,4 +1,14 @@
-export type Category = "Team" | "Awards" | "Draft" | "Stats";
+export type Category =
+  | "Team"
+  | "Awards"
+  | "Draft"
+  | "Stats"
+  | "Oddities"
+  | "Names"
+  | "College"
+  | "Playoffs"
+  | "Coaches"
+  | "Pop Culture";
 
 export type Answer = {
   name: string;

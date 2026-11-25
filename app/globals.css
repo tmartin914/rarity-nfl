@@ -24,6 +24,7 @@
   --pos-lb: #a16207;
   --pos-db: #0e7490;
   --pos-st: #be185d;
+  --pos-hc: #4d7c0f;
 }
 
 html[data-theme="dark"] {
@@ -36,6 +37,7 @@ html[data-theme="dark"] {
   --pos-lb: #facc15;
   --pos-db: #22d3ee;
   --pos-st: #f472b6;
+  --pos-hc: #a3e635;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -49,6 +51,7 @@ html[data-theme="dark"] {
     --pos-lb: #facc15;
     --pos-db: #22d3ee;
     --pos-st: #f472b6;
+    --pos-hc: #a3e635;
   }
 }
 
@@ -328,6 +331,7 @@ a {
 .pos-dl { --pos: var(--pos-dl); }
 .pos-lb { --pos: var(--pos-lb); }
 .pos-db { --pos: var(--pos-db); }
+.pos-hc { --pos: var(--pos-hc); }
 
 .suggestions button:active {
   background: var(--accent-soft);

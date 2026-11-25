@@ -134,6 +134,12 @@
       "answerCount": 28
     },
     {
+      "id": "madden-covers",
+      "prompt": "Name a Madden cover star",
+      "category": "Pop Culture",
+      "answerCount": 27
+    },
+    {
       "id": "dpoy-winners",
       "prompt": "Name an NFL Defensive Player of the Year",
       "category": "Awards",
@@ -144,6 +150,12 @@
       "prompt": "Name an LSU player drafted in the 1st round since 1980",
       "category": "Draft",
       "answerCount": 38
+    },
+    {
+      "id": "big-man-touchdowns",
+      "prompt": "Name a 300-pound player who scored a touchdown since 1999",
+      "category": "Oddities",
+      "answerCount": 112
     },
     {
       "id": "passing-4500-season",
@@ -164,6 +176,12 @@
       "answerCount": 46
     },
     {
+      "id": "browns-head-coaches",
+      "prompt": "Name a Browns head coach since 1999",
+      "category": "Coaches",
+      "answerCount": 13
+    },
+    {
       "id": "rushing-1500-season",
       "prompt": "Name a player with a 1,500-yard rushing season since 1999",
       "category": "Stats",
@@ -174,6 +192,12 @@
       "prompt": "Name a QB who threw a pass for the Dolphins since 1999",
       "category": "Team",
       "answerCount": 37
+    },
+    {
+      "id": "hyphenated-names",
+      "prompt": "Name a player with a hyphenated last name who scored a touchdown since 1999",
+      "category": "Names",
+      "answerCount": 38
     },
     {
       "id": "oroy-winners",
@@ -194,6 +218,12 @@
       "answerCount": 39
     },
     {
+      "id": "patriots-jets-players",
+      "prompt": "Name a player who played for both the Patriots and the Jets since 1999",
+      "category": "Team",
+      "answerCount": 67
+    },
+    {
       "id": "packers-wrs",
       "prompt": "Name a wide receiver who caught a pass for the Packers since 1999",
       "category": "Team",
@@ -204,6 +234,12 @@
       "prompt": "Name a Georgia player drafted in the 1st round since 1980",
       "category": "Draft",
       "answerCount": 45
+    },
+    {
+      "id": "non-qb-td-pass",
+      "prompt": "Name a non-QB who threw a touchdown pass since 1999",
+      "category": "Oddities",
+      "answerCount": 115
     },
     {
       "id": "scrimmage-2000-season",
@@ -224,6 +260,12 @@
       "answerCount": 69
     },
     {
+      "id": "ivy-league-players",
+      "prompt": "Name an Ivy League player who played in the NFL since 1999",
+      "category": "College",
+      "answerCount": 96
+    },
+    {
       "id": "usc-first-round",
       "prompt": "Name a USC player drafted in the 1st round since 1980",
       "category": "Draft",
@@ -234,6 +276,12 @@
       "prompt": "Name a player with 14 receiving TDs in a season since 1999",
       "category": "Stats",
       "answerCount": 23
+    },
+    {
+      "id": "qb-named-matt",
+      "prompt": "Name a QB named Matt who started a game since 1999",
+      "category": "Names",
+      "answerCount": 12
     },
     {
       "id": "patriots-wrs",
@@ -254,6 +302,12 @@
       "answerCount": 32
     },
     {
+      "id": "raiders-head-coaches",
+      "prompt": "Name a Raiders head coach since 1999",
+      "category": "Coaches",
+      "answerCount": 15
+    },
+    {
       "id": "commanders-qbs",
       "prompt": "Name a QB who threw a pass for Washington since 1999",
       "category": "Team",
@@ -266,16 +320,34 @@
       "answerCount": 44
     },
     {
+      "id": "qb-caught-pass",
+      "prompt": "Name a QB who caught a pass since 1999",
+      "category": "Oddities",
+      "answerCount": 108
+    },
+    {
       "id": "miami-first-round",
       "prompt": "Name a Miami (FL) player drafted in the 1st round since 1980",
       "category": "Draft",
       "answerCount": 58
     },
     {
+      "id": "bills-playoff-tds",
+      "prompt": "Name a player who scored a playoff touchdown for the Bills since 1999",
+      "category": "Playoffs",
+      "answerCount": 20
+    },
+    {
       "id": "qb-rush-600-season",
       "prompt": "Name a QB with a 600-yard rushing season since 1999",
       "category": "Stats",
       "answerCount": 15
+    },
+    {
+      "id": "cowboys-eagles-players",
+      "prompt": "Name a player who played for both the Cowboys and the Eagles since 1999",
+      "category": "Team",
+      "answerCount": 27
     },
     {
       "id": "broncos-qbs",
@@ -290,10 +362,22 @@
       "answerCount": 50
     },
     {
+      "id": "short-qbs",
+      "prompt": "Name a QB 6 feet or shorter who started a game since 1999",
+      "category": "Oddities",
+      "answerCount": 23
+    },
+    {
       "id": "rushing-15-td-season",
       "prompt": "Name a player with 15 rushing TDs in a season since 1999",
       "category": "Stats",
       "answerCount": 37
+    },
+    {
+      "id": "defender-offensive-td",
+      "prompt": "Name a defensive player who scored a rushing or receiving touchdown since 1999",
+      "category": "Oddities",
+      "answerCount": 31
     }
   ]
 }

@@ -20,8 +20,16 @@ export type QuestionSpec = {
   category: Category;
   /** Sentence-case help text shown under the prompt, e.g. "Regular season, 1999–2025." */
   note?: string;
-  /** Wikipedia title overrides by answer name, for when the automatic lookup picks the wrong person. */
+  /**
+   * Wikipedia title overrides by answer name, for when the automatic lookup picks the wrong person.
+   * "none" means the player has no article, so he scores as rarest instead of matching a namesake.
+   */
   wiki?: Record<string, string>;
+  /**
+   * A renamed article's old pageviews stay under its old title. Map answer name to that old title
+   * (exact, not followed as a redirect) and its views are added to the current article's.
+   */
+  formerTitles?: Record<string, string>;
   candidates: (data: Nflverse) => Promise<Candidate[]> | Candidate[];
 };
 
