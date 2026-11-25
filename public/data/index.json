@@ -44,10 +44,22 @@
       "answerCount": 67
     },
     {
+      "id": "first-overall-picks",
+      "prompt": "Name a No. 1 overall draft pick",
+      "category": "Draft",
+      "answerCount": 47
+    },
+    {
       "id": "catches-100-season",
       "prompt": "Name a player with a 100-catch season",
       "category": "Stats",
       "answerCount": 74
+    },
+    {
+      "id": "jets-qbs",
+      "prompt": "Name a QB who threw a pass for the Jets since 1999",
+      "category": "Team",
+      "answerCount": 35
     },
     {
       "id": "hall-of-famers-drafted",
@@ -56,10 +68,64 @@
       "answerCount": 102
     },
     {
+      "id": "kicker-60-yards",
+      "prompt": "Name a kicker who made a 60-yard field goal",
+      "category": "Stats",
+      "answerCount": 33
+    },
+    {
+      "id": "ohio-state-first-round",
+      "prompt": "Name an Ohio State player drafted in the 1st round",
+      "category": "Draft",
+      "answerCount": 69
+    },
+    {
+      "id": "qb-35-td-season",
+      "prompt": "Name a QB with a 35-touchdown passing season",
+      "category": "Stats",
+      "answerCount": 26
+    },
+    {
+      "id": "mr-irrelevant",
+      "prompt": "Name a Mr. Irrelevant (last pick of the draft)",
+      "category": "Draft",
+      "answerCount": 47
+    },
+    {
+      "id": "raiders-qbs",
+      "prompt": "Name a QB who threw a pass for the Raiders since 1999",
+      "category": "Team",
+      "answerCount": 39
+    },
+    {
+      "id": "receivers-1500-season",
+      "prompt": "Name a player with a 1,500-yard receiving season",
+      "category": "Stats",
+      "answerCount": 31
+    },
+    {
       "id": "sacks-15-season",
       "prompt": "Name a player with a 15-sack season",
       "category": "Stats",
       "answerCount": 46
+    },
+    {
+      "id": "wr-first-round-2010s",
+      "prompt": "Name a WR drafted in the 1st round in the 2010s",
+      "category": "Draft",
+      "answerCount": 34
+    },
+    {
+      "id": "niners-qbs",
+      "prompt": "Name a QB who threw a pass for the 49ers since 1999",
+      "category": "Team",
+      "answerCount": 28
+    },
+    {
+      "id": "te-1000-yards",
+      "prompt": "Name a tight end with a 1,000-yard receiving season",
+      "category": "Stats",
+      "answerCount": 18
     }
   ]
 }

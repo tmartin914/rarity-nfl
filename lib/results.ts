@@ -5,7 +5,20 @@ export type Result = {
   pct: number;
   tries: number;
   gaveUp: boolean;
+  timedOut?: boolean;
 };
+
+export const SECONDS_PER_QUESTION = 30;
+
+/** When question i of daily #n was first shown, so reloading doesn't reset the clock. */
+export function questionStart(n: number, i: number): number {
+  const key = `rarity-nfl-day-${n}-start-${i}`;
+  const saved = Number(localStorage.getItem(key));
+  if (saved) return saved;
+  const now = Date.now();
+  localStorage.setItem(key, String(now));
+  return now;
+}
 
 const PRACTICE_KEY = "rarity-nfl-practice";
 const dayKey = (n: number) => `rarity-nfl-day-${n}`;
@@ -32,6 +45,7 @@ export function saveDay(n: number, results: Result[]) {
 }
 
 export function scoreEmoji(r: Result): string {
+  if (r.timedOut) return "⏱️";
   if (r.gaveUp) return "❌";
   if (r.score >= 90) return "🟣";
   if (r.score >= 70) return "🟢";

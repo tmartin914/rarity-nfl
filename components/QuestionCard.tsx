@@ -1,23 +1,46 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { buildMatcher } from "@/lib/match";
 import type { Result } from "@/lib/results";
 import type { Question } from "@/lib/types";
 
-/** Prompt plus answer box. Calls onDone once with a valid answer or a give-up. */
+/** Prompt plus answer box. Calls onDone once with a valid answer, a give-up, or a timeout. */
 export function QuestionCard({
   question,
   label,
+  deadline,
   onDone,
 }: {
   question: Question;
   label: string;
+  /** Epoch ms when time runs out. No timer if omitted. */
+  deadline?: number;
   onDone: (r: Result) => void;
 }) {
   const match = useMemo(() => buildMatcher(question.answers), [question]);
   const [guess, setGuess] = useState("");
   const [misses, setMisses] = useState<string[]>([]);
+  const [now, setNow] = useState(() => Date.now());
+  const done = useRef(false);
+
+  const finish = (r: Result) => {
+    if (done.current) return;
+    done.current = true;
+    onDone(r);
+  };
+
+  const left = deadline ? Math.max(0, Math.ceil((deadline - now) / 1000)) : null;
+
+  useEffect(() => {
+    if (!deadline) return;
+    const t = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(t);
+  }, [deadline]);
+
+  useEffect(() => {
+    if (left === 0) finish({ answer: null, score: 0, pct: 0, tries: misses.length, gaveUp: true, timedOut: true });
+  });
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -26,17 +49,24 @@ export function QuestionCard({
     const hit = match(text);
     setGuess("");
     if (!hit) return setMisses((m) => [text, ...m]);
-    onDone({ answer: hit.name, score: hit.score, pct: hit.pct, tries: misses.length + 1, gaveUp: false });
+    finish({ answer: hit.name, score: hit.score, pct: hit.pct, tries: misses.length + 1, gaveUp: false });
   };
 
   const giveUp = () => {
     if (!confirm("Give up on this question? It scores 0.")) return;
-    onDone({ answer: null, score: 0, pct: 0, tries: misses.length, gaveUp: true });
+    finish({ answer: null, score: 0, pct: 0, tries: misses.length, gaveUp: true });
   };
 
   return (
     <section className="card prompt-card">
-      <p className="field-label">{label}</p>
+      <div className="card-top">
+        <p className="field-label">{label}</p>
+        {left !== null && (
+          <span className={`timer ${left <= 5 ? "low" : ""}`} aria-label={`${left} seconds left`}>
+            0:{String(left).padStart(2, "0")}
+          </span>
+        )}
+      </div>
       <h2>{question.prompt}</h2>
       {question.note && <p className="hint">{question.note}</p>}
 

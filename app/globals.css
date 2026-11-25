@@ -175,6 +175,24 @@ a {
   color: var(--muted);
 }
 
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.timer {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.timer.low {
+  color: var(--err-ink);
+}
+
 .prompt-card h2 {
   margin: 0;
   font-size: 22px;

@@ -1,8 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { dailyNumber, dailySet } from "@/lib/daily";
-import { dayShareText, readDay, saveDay, scoreEmoji, type Result } from "@/lib/results";
+import {
+  dayShareText,
+  questionStart,
+  readDay,
+  saveDay,
+  scoreEmoji,
+  SECONDS_PER_QUESTION,
+  type Result,
+} from "@/lib/results";
 import type { Question, QuestionIndex } from "@/lib/types";
 import { AnswerList } from "./AnswerList";
 import { QuestionCard } from "./QuestionCard";
@@ -30,12 +38,20 @@ export function Today({ index }: { index: QuestionIndex }) {
       .catch((e) => setError(`Couldn’t load today’s questions (${e.message}).`));
   }, [index]);
 
+  const current = results.length;
+  const deadline = useMemo(
+    () =>
+      questions && reviewing === null && current < questions.length
+        ? questionStart(day, current) + SECONDS_PER_QUESTION * 1000
+        : undefined,
+    [questions, reviewing, current, day],
+  );
+
   if (error) return <p className="error">{error}</p>;
   if (!questions) return <p className="hint">Loading…</p>;
 
   const total = results.reduce((s, r) => s + r.score, 0);
   const max = questions.length * 100;
-  const current = results.length;
 
   const answer = (r: Result) => {
     const next = [...results, r];
@@ -90,6 +106,7 @@ export function Today({ index }: { index: QuestionIndex }) {
           key={questions[current].id}
           question={questions[current]}
           label={`Question ${current + 1} of ${questions.length} · ${questions[current].category}`}
+          deadline={deadline}
           onDone={answer}
         />
       </div>
@@ -118,7 +135,7 @@ export function Today({ index }: { index: QuestionIndex }) {
             <summary>
               <div>
                 <small className="muted">{q.prompt}</small>
-                <strong>{r.gaveUp ? "Gave up" : r.answer}</strong>
+                <strong>{r.timedOut ? "Time’s up" : r.gaveUp ? "Gave up" : r.answer}</strong>
               </div>
               <span className="badge on">{r.score}</span>
             </summary>

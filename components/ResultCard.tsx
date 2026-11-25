@@ -11,7 +11,10 @@ export function ResultCard({ question, result, children }: { question: Question;
     <section className="card">
       <p className="field-label">{question.prompt}</p>
       {result.gaveUp ? (
-        <p className="score">0</p>
+        <>
+          <p className="score">0</p>
+          <p>{result.timedOut ? "Time’s up." : "You gave up."}</p>
+        </>
       ) : (
         <>
           <p className="score">
